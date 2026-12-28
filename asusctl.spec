@@ -223,7 +223,9 @@ BuildRequires:  (crate(yeslogic-fontconfig-sys) >= 6.0.1 with crate(yeslogic-fon
 BuildRequires:  (crate(zbus) >= 5.19.0 with crate(zbus) < 6.0.0~)
 BuildRequires:  (crate(zune-jpeg) >= 0.5.15 with crate(zune-jpeg) < 0.6.0~)
 
-Requires:       dbus-common
+# asus-shutdown.service requires dbus.service. On Fedora the dbus metapackage
+# pulls in the system bus provider when systemd is installed.
+Requires:       dbus
 Requires:       kmod
 Requires:       systemd
 Requires:       systemd-udev
