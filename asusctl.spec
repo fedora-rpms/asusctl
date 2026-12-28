@@ -306,7 +306,9 @@ done
 
 %install
 export CARGO_HOME="$PWD/.cargo" CARGO_NET_OFFLINE=true
-%make_install FROZEN=1 X11=1 STRIP_BINARIES=0
+# Install only the binaries built with Fedora's rpm profile. Upstream's SRC
+# includes every Rust file, so an unrelated timestamp can trigger a rebuild.
+%make_install TARGET=rpm SRC= FROZEN=1 X11=1 STRIP_BINARIES=0
 install -d -m0755 %{buildroot}%{_sysconfdir}/asusd
 # Use the installed icon instead of the upstream GitHub HTML page.
 sed -i 's|<icon type="remote">.*</icon>|<icon type="stock">rog-control-center</icon>|' \
