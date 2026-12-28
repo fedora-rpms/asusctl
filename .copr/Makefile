@@ -31,7 +31,7 @@ srpm:
 	cp "$(root)/crates.py" .
 	python3 crates.py fetch "$(root)/.copr/crates.list"
 	tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner \
-	    --mode='u+rwX,go+rX,go-w' -cf asusctl-crates.tar crates
+	    --mode='u+rwX,go+rX,go-w' -cf - crates | gzip -n -1 > asusctl-crates.tar.gz
 	rpmbuild -bs --nodeps --define "_topdir $$work" --define "_sourcedir $$work" \
 	    --define "_srcrpmdir $$work/SRPMS" "$$specfile"
 	mv -- SRPMS/*.src.rpm "$$output/"

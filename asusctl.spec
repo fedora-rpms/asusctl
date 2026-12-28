@@ -14,7 +14,7 @@ License:        MPL-2.0 AND MIT AND BSD-3-Clause AND ISC AND Unicode-3.0 AND Zli
 URL:            https://github.com/OpenGamingCollective/asusctl
 Source0:        %{url}/archive/%{commit}.tar.gz#/%{name}-%{version}.tar.gz
 # Unmodified crates selected in .copr/crates.list, verified against Cargo.lock.
-Source1:        asusctl-crates.tar
+Source1:        asusctl-crates.tar.gz
 Source2:        crates.py
 ExclusiveArch:  x86_64
 
@@ -57,14 +57,11 @@ BuildRequires:  (crate(async-process) >= 2.5.0 with crate(async-process) < 3.0.0
 BuildRequires:  (crate(auto_enums) >= 0.8.10 with crate(auto_enums) < 0.9.0~)
 BuildRequires:  (crate(base64) >= 0.22.1 with crate(base64) < 0.23.0~)
 BuildRequires:  (crate(bincode) >= 2.0.1 with crate(bincode) < 3.0.0~)
-BuildRequires:  (crate(bindgen) >= 0.72.1 with crate(bindgen) < 0.73.0~)
 BuildRequires:  (crate(bitflags) >= 2.13.1 with crate(bitflags) < 3.0.0~)
 BuildRequires:  (crate(blocking) >= 1.6.2 with crate(blocking) < 2.0.0~)
 BuildRequires:  (crate(bytemuck) >= 1.25.2 with crate(bytemuck) < 2.0.0~)
 BuildRequires:  (crate(bytes) >= 1.12.1 with crate(bytes) < 2.0.0~)
 BuildRequires:  (crate(calloop) >= 0.13.0 with crate(calloop) < 0.14.0~)
-BuildRequires:  (crate(calloop) >= 0.14.4 with crate(calloop) < 0.15.0~)
-BuildRequires:  (crate(cargo-husky) >= 1.5.0 with crate(cargo-husky) < 2.0.0~)
 BuildRequires:  (crate(cc) >= 1.4.4 with crate(cc) < 2.0.0~)
 BuildRequires:  (crate(cfg-if) >= 1.0.4 with crate(cfg-if) < 2.0.0~)
 BuildRequires:  (crate(cfg_aliases) >= 0.2.2 with crate(cfg_aliases) < 0.3.0~)
@@ -81,8 +78,6 @@ BuildRequires:  (crate(data-url) >= 0.3.2 with crate(data-url) < 0.4.0~)
 BuildRequires:  (crate(derive_more) >= 2.1.1 with crate(derive_more) < 3.0.0~)
 BuildRequires:  (crate(dirs) >= 6.0.0 with crate(dirs) < 7.0.0~)
 BuildRequires:  (crate(dpi) >= 0.1.2 with crate(dpi) < 0.2.0~)
-BuildRequires:  (crate(drm) >= 0.14.1 with crate(drm) < 0.15.0~)
-BuildRequires:  (crate(drm-fourcc) >= 2.2.0 with crate(drm-fourcc) < 3.0.0~)
 BuildRequires:  (crate(env_logger) >= 0.11.11 with crate(env_logger) < 0.12.0~)
 BuildRequires:  (crate(euclid) >= 0.22.14 with crate(euclid) < 0.23.0~)
 BuildRequires:  (crate(exr) >= 1.74.0 with crate(exr) < 2.0.0~)
@@ -138,7 +133,6 @@ BuildRequires:  (crate(memmap2) >= 0.9.11 with crate(memmap2) < 0.10.0~)
 BuildRequires:  (crate(miniz_oxide) >= 0.9.1 with crate(miniz_oxide) < 0.10.0~)
 BuildRequires:  (crate(mio) >= 1.2.3 with crate(mio) < 2.0.0~)
 BuildRequires:  (crate(natord) >= 1.0.9 with crate(natord) < 2.0.0~)
-BuildRequires:  (crate(nix) >= 0.31.3 with crate(nix) < 0.32.0~)
 BuildRequires:  (crate(nom) >= 8.0.0 with crate(nom) < 9.0.0~)
 BuildRequires:  (crate(num-traits) >= 0.2.19 with crate(num-traits) < 0.3.0~)
 BuildRequires:  (crate(num_enum) >= 0.7.6 with crate(num_enum) < 0.8.0~)
@@ -165,7 +159,6 @@ BuildRequires:  (crate(ron) >= 0.12.2 with crate(ron) < 0.13.0~)
 BuildRequires:  (crate(roxmltree) >= 0.21.1 with crate(roxmltree) < 0.22.0~)
 BuildRequires:  (crate(rusb) >= 0.9.4 with crate(rusb) < 0.10.0~)
 BuildRequires:  (crate(rustc-hash) >= 1.1.0 with crate(rustc-hash) < 2.0.0~)
-BuildRequires:  (crate(rustc-hash) >= 2.1.3 with crate(rustc-hash) < 3.0.0~)
 BuildRequires:  (crate(rustix) >= 1.1.4 with crate(rustix) < 2.0.0~)
 BuildRequires:  (crate(rustversion) >= 1.0.23 with crate(rustversion) < 2.0.0~)
 BuildRequires:  (crate(scopeguard) >= 1.2.0 with crate(scopeguard) < 2.0.0~)
@@ -193,7 +186,6 @@ BuildRequires:  (crate(strum_macros) >= 0.28.0 with crate(strum_macros) < 0.29.0
 BuildRequires:  (crate(syn) >= 2.0.119 with crate(syn) < 3.0.0~)
 BuildRequires:  (crate(syn) >= 3.0.3 with crate(syn) < 4.0.0~)
 BuildRequires:  (crate(sys-locale) >= 0.3.2 with crate(sys-locale) < 0.4.0~)
-BuildRequires:  (crate(tar) >= 0.4.46 with crate(tar) < 0.5.0~)
 BuildRequires:  (crate(thiserror) >= 1.0.69 with crate(thiserror) < 2.0.0~)
 BuildRequires:  (crate(thiserror) >= 2.0.20 with crate(thiserror) < 3.0.0~)
 BuildRequires:  (crate(thiserror-impl) >= 1.0.69 with crate(thiserror-impl) < 2.0.0~)
@@ -203,7 +195,6 @@ BuildRequires:  (crate(tinyvec) >= 1.11.0 with crate(tinyvec) < 2.0.0~)
 BuildRequires:  (crate(tinyvec_macros) >= 0.1.1 with crate(tinyvec_macros) < 0.2.0~)
 BuildRequires:  (crate(tokio) >= 1.53.1 with crate(tokio) < 2.0.0~)
 BuildRequires:  (crate(tokio-macros) >= 2.7.2 with crate(tokio-macros) < 3.0.0~)
-BuildRequires:  (crate(toml) >= 1.1.4 with crate(toml) < 2.0.0~)
 BuildRequires:  (crate(toml_edit) >= 0.25.13 with crate(toml_edit) < 0.26.0~)
 BuildRequires:  (crate(toml_writer) >= 1.1.2 with crate(toml_writer) < 2.0.0~)
 BuildRequires:  (crate(tracing) >= 0.1.44 with crate(tracing) < 0.2.0~)
@@ -226,7 +217,6 @@ BuildRequires:  (crate(webbrowser) >= 1.2.4 with crate(webbrowser) < 2.0.0~)
 BuildRequires:  (crate(winit) >= 0.30.13 with crate(winit) < 0.31.0~)
 BuildRequires:  (crate(x11-clipboard) >= 0.9.3 with crate(x11-clipboard) < 0.10.0~)
 BuildRequires:  (crate(x11rb) >= 0.13.2 with crate(x11rb) < 0.14.0~)
-BuildRequires:  (crate(xattr) >= 1.6.1 with crate(xattr) < 2.0.0~)
 BuildRequires:  (crate(xkeysym) >= 0.2.1 with crate(xkeysym) < 0.3.0~)
 BuildRequires:  (crate(xmlwriter) >= 0.1.0 with crate(xmlwriter) < 0.2.0~)
 BuildRequires:  (crate(yeslogic-fontconfig-sys) >= 6.0.1 with crate(yeslogic-fontconfig-sys) < 7.0.0~)
@@ -239,7 +229,7 @@ Requires:       systemd
 Requires:       systemd-udev
 
 %description
-asusctl provides the asusd system daemon, a D-Bus interface and tools for
+asusctl provides a system daemon, a D-Bus interface and tools for
 controlling battery charge limits, keyboard lighting, fan curves, platform
 profiles and AniMe Matrix displays on supported ASUS notebooks.
 
@@ -269,7 +259,7 @@ Provides:       rog-control-center = %{version}-%{release}
 Provides:       rog-gui = %{version}-%{release}
 
 %description rog-gui
-ROG Control Center is a graphical interface to asusd with tray integration
+ROG Control Center controls ASUS notebook settings and provides a tray icon
 and desktop notifications. It supports both Wayland and X11 sessions.
 
 %prep
@@ -277,6 +267,8 @@ and desktop notifications. It supports both Wayland and X11 sessions.
 # The simulator and optional Tokio console are not part of the installed tools.
 # Fedora's Tokio intentionally omits the unstable tracing feature.
 sed -i '/^  "simulators",/d; /^console-subscriber =/d; /^sdl2 =/d; /^uhid-virt =/d' Cargo.toml
+# cargo-husky only installs Git hooks for developers.
+sed -i '/^cargo-husky.workspace = true/d' asusd/Cargo.toml
 sed -i '/^console-subscriber =/d; /^tokio-debug =/d' rog-control-center/Cargo.toml
 sed -i '/^    #\[cfg(feature = "tokio-debug")\]$/,+1d' rog-control-center/src/main.rs
 rm rust-toolchain.toml
@@ -291,13 +283,13 @@ cp %{_defaultlicensedir}/abattis-cantarell-fonts/COPYING Cantarell-OFL.txt
 
 %build
 %constrain_build -m 1500
-export CARGO_HOME="$PWD/.cargo" CARGO_HUSKY_DONT_INSTALL_HOOKS=1 GETTEXT_SYSTEM=1 CARGO_PROFILE_RPM_LTO=off
+export CARGO_HOME="$PWD/.cargo" GETTEXT_SYSTEM=1 CARGO_PROFILE_RPM_LTO=off
 pkg-config --exists libusb-1.0 libudev fontconfig
 %{__cargo} build --profile rpm --frozen %{?_smp_mflags} --features rog-control-center/x11
 
 # Keep system RPMs out of bundled(crate(...)) and separate the binary sets.
 %cargo_vendor_manifest
-mkdir cli gui
+mkdir -p cli gui
 for part in cli gui; do
     if [ "$part" = gui ]; then
         set -- -p rog-control-center --features rog-control-center/x11
@@ -313,8 +305,15 @@ for part in cli gui; do
 done
 
 %install
-export CARGO_HOME="$PWD/.cargo" CARGO_NET_OFFLINE=true CARGO_HUSKY_DONT_INSTALL_HOOKS=1 GETTEXT_SYSTEM=1
+export CARGO_HOME="$PWD/.cargo" CARGO_NET_OFFLINE=true
 %make_install FROZEN=1 X11=1 STRIP_BINARIES=0
+install -d -m0755 %{buildroot}%{_sysconfdir}/asusd
+# Use the installed icon instead of the upstream GitHub HTML page.
+sed -i 's|<icon type="remote">.*</icon>|<icon type="stock">rog-control-center</icon>|' \
+    %{buildroot}%{_metainfodir}/%{appid}.metainfo.xml
+desktop-file-edit --set-key=Comment --set-value="Configure your ASUS notebook" \
+    --set-key=Categories --set-value="Settings;HardwareSettings;" \
+    %{buildroot}%{_datadir}/applications/%{appid}.desktop
 # Cargo 1.100 places the hash under the crate name. Upstream's Makefile
 # only looks for the older name-hash directory. Install all catalogs.
 for po in rog-control-center/translations/*/rog-control-center.po; do
@@ -330,10 +329,11 @@ rmdir %{buildroot}%{_datadir}/asusctl
 %find_lang rog-control-center
 
 %check
+%constrain_build -m 1500
 desktop-file-validate %{buildroot}%{_datadir}/applications/%{appid}.desktop
 test -s rog-control-center.lang
 %{buildroot}%{_bindir}/asusctl --help >/dev/null
-export CARGO_HOME="$PWD/.cargo" CARGO_HUSKY_DONT_INSTALL_HOOKS=1 GETTEXT_SYSTEM=1 CARGO_PROFILE_RPM_LTO=off
+export CARGO_HOME="$PWD/.cargo" GETTEXT_SYSTEM=1 CARGO_PROFILE_RPM_LTO=off
 %{__cargo} test --profile rpm --frozen %{?_smp_mflags} --lib -p rog_aura -p rog_anime -p rog_profiles
 
 %post

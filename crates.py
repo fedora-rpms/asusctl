@@ -63,6 +63,16 @@ def linux_manifest(path):
     for target in list(targets):
         if target.replace(" ", "") in FOREIGN:
             removed.update(targets.pop(target).get("dependencies", {}))
+    # Cargo locks optional backends referenced by weak feature edges.
+    # This package uses Winit with FemtoVG on both Wayland and X11.
+    unused = {"i-slint-backend-linuxkms", "i-slint-renderer-skia",
+              "i-slint-renderer-software", "softbuffer", "grid"}
+    for table in (doc, *targets.values()):
+        deps = table.get("dependencies", {})
+        for name in unused.intersection(deps):
+            if deps[name].get("optional"):
+                del deps[name]
+                removed.add(name)
     if not removed:
         return
     for table in (doc, *targets.values()):
